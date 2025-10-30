@@ -1,0 +1,12 @@
+<h2>My Files</h2>
+<a href="{% url 'upload_file' %}">Upload new file</a>
+<ul>
+  {% for file in files %}
+    <li>
+      {{ file.title }} -
+      <a href="{% url 'download_file' file.id %}">Download</a>
+    </li>
+  {% empty %}
+    <li>No files uploaded yet.</li>
+  {% endfor %}
+</ul>>
