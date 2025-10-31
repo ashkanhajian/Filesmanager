@@ -18,7 +18,7 @@ def upload_file(request):
             file_instance = form.save(commit=False)
             file_instance.owner = request.user
             file_instance.save()
-            return redirect('main:file_list')
+            return redirect('files:file_list')
     else:
         form = FileUploadForm()
     return render(request, 'main/upload.html', {'form': form})
