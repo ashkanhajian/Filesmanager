@@ -3,6 +3,7 @@ from django.contrib.auth.decorators import login_required
 from django.http import FileResponse, Http404
 from .models import File
 from .forms import FileUploadForm
+from django.contrib.auth import logout
 from django.core.files.storage import FileSystemStorage
 # Create your views here.
 @login_required
@@ -36,3 +37,7 @@ def home(request):
     if request.user.is_authenticated:
         return redirect('main:file_list')
     return render(request, 'main/home.html')
+
+def logout_view(request):
+    logout(request)
+    return redirect('login')

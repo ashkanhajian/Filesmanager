@@ -5,8 +5,24 @@
 </head>
 <body>
   <header>
-    <h1>Welcome to File Manager</h1>
+    <div style="display: flex; justify-content: space-between; align-items: center;">
+      <h1>File Manager</h1>
+
+      {% if user.is_authenticated %}
+        <div>
+          <span>Welcome, {{ user.username }}!</span>
+          <a href="{% url 'files:logout' %}" style="margin-left: 10px;">Logout</a>
+        </div>
+      {% else %}
+        <div>
+          <a href="{% url 'login' %}">Login</a>
+          <a href="{% url 'signup' %}" style="margin-left: 10px;">Sign Up</a>
+        </div>
+      {% endif %}
+    </div>
   </header>
+
+  <hr>
 
   <main>
     {% block content %}{% endblock %}

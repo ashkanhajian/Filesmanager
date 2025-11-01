@@ -1,6 +1,9 @@
+{% extends "base.html" %}
+{% block content %}
 <h2>Upload File</h2>
 <form action="{% url 'files:upload_file' %}" method="post" enctype="multipart/form-data">
   {% csrf_token %}
   {{ form.as_p }}
   <button type="submit">Upload</button>
 </form>
+{% endblock %}
