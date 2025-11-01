@@ -1,12 +1,17 @@
-<h2>My Files</h2>
-<a href="{% url 'files:upload_file' %}">Upload new file</a>
-<ul>
-  {% for file in files %}
-    <li>
-      {{ file.title }} -
-      <a href="{% url 'files:download_file' file.id %}">Download</a>
-    </li>
-  {% empty %}
-    <li>No files uploaded yet.</li>
-  {% endfor %}
-</ul>>
+{% extends "base.html" %}
+
+{% block content %}
+  <h2>My Files</h2>
+  <a href="{% url 'files:upload_file' %}">Upload new file</a>
+
+  <ul>
+    {% for file in files %}
+      <li>
+        {{ file.title }} -
+        <a href="{% url 'files:download_file' file.id %}">Download</a>
+      </li>
+    {% empty %}
+      <li>No files uploaded yet.</li>
+    {% endfor %}
+  </ul>
+{% endblock %}

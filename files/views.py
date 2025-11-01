@@ -21,7 +21,7 @@ def upload_file(request):
             return redirect('files:file_list')
     else:
         form = FileUploadForm()
-    return render(request, 'main/upload.html', {'form': form})
+    return render(request, 'main/upload.html',{'form': form})
 
 @login_required
 
@@ -31,3 +31,8 @@ def download_file(request, file_id):
         return FileResponse(file.file.open('rb'), as_attachment=True)
     except File.DoesNotExist:
         raise Http404('File does not exist')
+
+def home(request):
+    if request.user.is_authenticated:
+        return redirect('main:file_list')
+    return render(request, 'main/home.html')
